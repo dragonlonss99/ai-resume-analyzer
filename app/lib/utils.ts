@@ -1,3 +1,6 @@
+import {type ClassValue, clsx} from "clsx";
+import {twMerge} from "tailwind-merge";
+
 /**
  * 将字节数转换为人类可读的文件大小格式
  * @param bytes 字节数
@@ -16,3 +19,7 @@ export const formatSize = (bytes: number): string => {
 export const generateUUID = (): string => {
   return crypto.randomUUID();
 };
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs))
+}
